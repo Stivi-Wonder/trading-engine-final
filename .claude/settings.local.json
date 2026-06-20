@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./.venv/Scripts/python.exe --version)",
+      "Bash(./.venv/Scripts/python.exe -m pytest tests/test_simulator.py -q)",
+      "Bash(./.venv/Scripts/python.exe -m pytest -q)",
+      "Bash(curl -s http://127.0.0.1:8012/api/status)",
+      "Bash(curl -s http://127.0.0.1:8012/api/candles/BTCUSDT)",
+      "Bash(./.venv/Scripts/python.exe -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('count=',len\\(d\\), 'first=',d[0] if d else None, 'last_close=', d[-1]['close'] if d else None\\)\")",
+      "Bash(curl -s -X POST \"http://127.0.0.1:8012/api/seed/BTCUSDT\" -H \"Content-Type: application/json\" -d '{\"levels\":5}')",
+      "Bash(./.venv/Scripts/python.exe -c ' *)",
+      "Bash(curl -s -X POST \"http://127.0.0.1:8012/api/orders\" -H \"Content-Type: application/json\" -d '{\"symbol\":\"BTCUSDT\",\"side\":\"BUY\",\"type\":\"MARKET\",\"quantity\":2.0}')",
+      "Bash(curl -s http://127.0.0.1:8012/api/orderbook/BTCUSDT)",
+      "Bash(curl -s -m 40 -X POST \"http://127.0.0.1:8013/api/mode\" -H \"Content-Type: application/json\" -d '{\"mode\":\"TESTNET\"}')",
+      "Bash(curl -s http://127.0.0.1:8013/api/status)",
+      "Bash(curl -s http://127.0.0.1:8013/api/candles/BTCUSDT)",
+      "Bash(./.venv/Scripts/python.exe -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('count=',len\\(d\\),'last_close=',d[-1]['close'] if d else None\\)\")",
+      "Bash(curl -s -m 20 -X POST \"http://127.0.0.1:8013/api/mode\" -H \"Content-Type: application/json\" -d '{\"mode\":\"MOCK\"}')",
+      "Bash(node -e \"const l=require\\('./node_modules/lucide-react'\\); ['Activity','ArrowUpRight','Droplets','RefreshCw','ChevronDown','Layers','Clock','Zap','TrendingUp','X','Circle','Wifi','WifiOff','Activity'].forEach\\(n=>console.log\\(n, typeof l[n]\\)\\)\")",
+      "Bash(npx vite *)"
+    ]
+  }
+}
