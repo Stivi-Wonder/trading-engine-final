@@ -52,6 +52,7 @@ from order import OCOOrder, OTOOrder, Order
 from order_book import OrderBook
 from stream_controller import StreamController
 from utils import setup_logger
+from db import init_db, save_trade, get_trades
 
 logger = setup_logger("api_server")
 
@@ -106,6 +107,7 @@ async def startup() -> None:
     realistic level. Fully offline-safe: failures fall back to SYMBOL_META
     start prices, and TRADING_SIM_OFFLINE=1 skips the network entirely.
     """
+    init_db()
     offline = os.getenv("TRADING_SIM_OFFLINE", "0") == "1"
 
     async def init_symbol(session: Optional[aiohttp.ClientSession], sym: str) -> None:

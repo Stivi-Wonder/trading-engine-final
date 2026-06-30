@@ -32,6 +32,7 @@ import aiohttp
 from matching_engine import MatchingEngine
 from order import Trade
 from order_manager import OrderManager
+from db import save_trade
 
 logger = logging.getLogger(__name__)
 
@@ -67,6 +68,7 @@ class StreamController:
         def _combined(trade: Trade, taker, maker):
             self._on_trade_candle(trade)
             self._on_trade_price(trade)
+            save_trade(trade)
             if _original:
                 _original(trade, taker, maker)
         self.engine._trade_callback = _combined
