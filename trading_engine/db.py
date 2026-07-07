@@ -1,8 +1,8 @@
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path(_file_).with_name("database.db")
-SCHEMA_PATH = Path(_file_).with_name("schema.sql")
+DB_PATH = Path("database.db")
+SCHEMA_PATH = Path("schema.sql")
 
 
 def get_connection():

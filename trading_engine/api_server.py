@@ -346,10 +346,20 @@ def open_orders(symbol: str):
 @app.get("/api/trades/{symbol}")
 def trades(symbol: str, limit: int = 200):
     """List executed simulator trades for a symbol, newest first (capped)."""
-    ctrl = get_ctrl(symbol)
-    with ctrl.lock:
-        all_t = [t for t in ctrl.manager.all_trades() if t.symbol == symbol.upper()]
-    return [trade_to_dict(t) for t in reversed(all_t[-limit:])]
+    get_ctrl(symbol)  # validates symbol / starts controller if needed
+    rows = get_trades(symbol, limit)
+
+    return [
+        {
+            "id": row["trade_id"],
+            "sym": row["symbol"],
+            "side": row["aggressor_side"],
+            "qty": row["quantity"],
+            "price": row["price"],
+            "ts": row["timestamp"],
+        }
+        for row in rows
+    ]
 
 
 @app.get("/api/orderbook/{symbol}")
